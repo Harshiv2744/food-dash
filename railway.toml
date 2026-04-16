@@ -1,0 +1,8 @@
+[build]
+builder = "nixpacks"
+buildCommand = "cd backend && mvn clean package -DskipTests"
+
+[deploy]
+startCommand = "java -jar backend/target/*.jar"
+restartPolicyType = "on_failure"
+restartPolicyMaxRetries = 3
